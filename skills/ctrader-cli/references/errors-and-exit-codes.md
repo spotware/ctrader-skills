@@ -78,7 +78,7 @@ A wrapper shell between you and the CLI process can report a different exit code
 
 ## Recovery by class
 
-- **Exit 0 with an empty result** (an empty `bars` array, `[]` from `accounts --broker=<name>`): the call worked and found nothing; it is no process failure.
+- **Exit 0 with an empty result** (an empty `bars` array, `[]` from `accounts --broker=<name>`): the call worked and found nothing; it is no process failure. An empty `deals` or `orders-history` result is the exception: the first history request of a session can answer empty although the range holds deals or orders, so read it in one session as `commands.md` describes, and report a result only once two consecutive answers agree.
 - **Exit 1 with an `Error:` line:** correct the option or value the line names and retry.
 - **Exit 1 with `Unable to determine destination for argument value: <value>`:** the parser could not place that value; correct it, or pass it as its named option.
 - **Exit 1 with an exception trace and no `Error:` line:** read the exception name; for `System.FormatException` on `--account`, pass the numeric `Number` that `accounts` reports.

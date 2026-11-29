@@ -122,7 +122,10 @@ fi
 echo ""
 
 if [ "$YES" != true ]; then
-    read -r -p "Proceed with installation? (y/n): " REPLY
+    if ! read -r -p "Proceed with installation? (y/n): " REPLY; then
+        echo "Error: no answer to the confirmation prompt could be read. Run the installer with --yes to skip the prompt." >&2
+        exit 1
+    fi
     echo ""
     if [[ ! $REPLY =~ ^[Yy]$ ]]; then
         echo "Installation cancelled."

@@ -73,6 +73,8 @@ Clone the repository and run the bundled install script:
 ./install.sh --deepagents --global
 ```
 
+The installer asks for confirmation before it copies anything; where no one can answer, as when an agent or a script runs it, pass `--yes`.
+
 | Flag / Argument | Description |
 | --------------- | ----------- |
 | `DIRECTORY` | Target project directory (default: current directory, ignored with `--global`) |

@@ -34,7 +34,7 @@ The indicator tools act on the active chart. To work on another chart, make it a
 
 `update_chart_object` changes only the fields it receives: the first two anchors, `color`, `fill`, `text`, `lineThickness` and `lineStyle` (values in the schema). It has no third anchor; to move a third anchor, delete the object and add it again with the user's agreement. `get_chart_objects` returns no color or text, so confirm such an update by the answer's `status`.
 
-`clear_chart_objects` deletes every drawing on the active chart.
+`clear_chart_objects` deletes every drawing on the active chart. Before the call, read `get_active_chart` and `get_chart_objects`, and confirm with the user, naming the chart and the drawings it loses.
 
 ## Chart templates
 
@@ -95,7 +95,8 @@ Read the state before each call below. The calls of the first two rows change or
 | `close_position`, `close_position_partial`, `close_all_positions` | `get_positions` |
 | `cancel_order`, `cancel_all_pending_orders` | `get_pending_orders` |
 | `close_chart` | `list_charts` |
-| `delete_chart_object`, `clear_chart_objects` | `get_chart_objects` |
+| `delete_chart_object` | `get_chart_objects` |
+| `clear_chart_objects` | `get_active_chart`, `get_chart_objects` |
 | `removeChartIndicator` | `listChartIndicators` |
 | `apply_chart_template` | `get_active_chart`, `listChartIndicators` |
 | `delete_chart_template`, and `save_chart_template` under a name in use | `list_chart_templates` |
