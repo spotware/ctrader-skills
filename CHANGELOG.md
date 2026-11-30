@@ -1,5 +1,13 @@
 # Changelog
 
+## 0.2.6 (2026-11-30)
+
+
+### Changes
+
+* ctrader-mcp-servers: on Remote, when an `amend_position` on a position with a trailing stop leaves the stop loss as it is, whether it keeps the trailing stop or ends it, the agent reads the position right before the call, sends the stop loss that read shows, says so in the confirmation and compares the stop loss read back with the level sent, since a trailing stop moves the level while the user is asked and a call that sends an older level can put the stop loss back there.
+* ctrader-mcp-servers: on Remote, when the conversation does not show whether a position has a trailing stop, the agent asks the user that before it builds an `amend_position` on it, and, if it has one, whether it is to stay.
+
 ## 0.2.5 (2026-11-29)
 
 
